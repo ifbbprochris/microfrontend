@@ -1,0 +1,17 @@
+<div class="container">
+  <header>
+    <h1>微前端基座应用</h1>
+    <nav>
+      <a routerLink="/home" routerLinkActive="active">首页</a>
+      <!-- Single SPA 管理的路由使用点击事件，避免 Angular 路由拦截 -->
+      <a href="/react-app" [class.active]="isActive('/react-app')" (click)="navigateTo($event, '/react-app')">React 应用</a>
+      <a href="/angular-app" [class.active]="isActive('/angular-app')" (click)="navigateTo($event, '/angular-app')">Angular 应用</a>
+    </nav>
+  </header>
+  <main>
+    <router-outlet></router-outlet>
+    <!-- Single SPA 子应用容器 -->
+    <div id="single-spa-application:react-app"></div>
+    <div id="single-spa-application:angular-app"></div>
+  </main>
+</div>
